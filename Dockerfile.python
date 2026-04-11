@@ -1,0 +1,41 @@
+FROM python:3.12-slim AS builder
+
+# создаем директорию
+WORKDIR /app
+
+# обновляем системные зависимости, ставим компилятос C
+RUN apt update && apt install -y --no-install-recommends gcc
+
+# создаем виртуальное окружение
+RUN python -m venv /app/venv
+
+# включаем витруальное окружение в переменные окружения
+ENV PATH="/app/venv/bin:$PATH"
+
+# копируем файл с зависимостями
+COPY requirements.txt ./
+
+# устанавливаем зависимости
+RUN --mount=type=cache,target=~/.cache/pip pip install -r requirements.txt
+
+FROM python:3.12-slim AS worker
+
+WORKDIR /app
+
+# создаем системного пользователя и даем ему права на текущую директорию
+RUN addgroup --system python && \
+    adduser --system --disabled-password --ingroup python python && chown python:python /app
+
+USER python
+
+# Копируем вирт. окружение
+COPY --chown=python:python --from=builder /app/venv ./venv
+
+# копируем код приложения в текущую директорию с правами пользователя
+COPY --chown=python:python . .
+
+# включаем витруальное окружение в переменные окружения
+ENV PATH="/app/venv/bin:$PATH"
+
+# Запускаем приложение с помощью uvicorn, делая его доступным по сети
+CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "5000"] 
