@@ -6,3 +6,11 @@ docker compose не установлен:
 
 # Задача 1
 fork репозитория: https://github.com:darksoul985/shvirtd-example-python.git
+Создан файл Dockerfile.python https://github.com/darksoul985/shvirtd-example-python/blob/main/Dockerfile.python
+
+# Задача 2
+Отчет сканирования:
+![[Pasted image 20260411143724.png]]![[Pasted image 20260411143757.png]]
+![[Pasted image 20260411144007.png]]
+![[Pasted image 20260411144033.png]]
+# Задание 3
