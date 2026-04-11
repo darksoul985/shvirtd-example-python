@@ -17,3 +17,7 @@ fork репозитория: https://github.com:darksoul985/shvirtd-example-pyth
 ![[Pasted image 20260411172501.png]]
 
 # Задача 4
+![[Pasted image 20260411200645.png]]
+
+# Задача 6
+![[Pasted image 20260411202449.png]]
